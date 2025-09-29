@@ -1,0 +1,41 @@
+version: '3.9'
+services:
+  web:
+    build: .
+    container_name: flask_webhook
+    ports:
+      - "5000:5000"
+    environment:
+      - REDIS_HOST=redis
+      - HISTORICO_DIR=/data/historicos
+    volumes:
+      - historicos:/data/historicos
+    depends_on:
+      - redis
+    restart: always
+
+  worker:
+    build: .
+    container_name: flask_worker
+    command: python worker.py
+    environment:
+      - REDIS_HOST=redis
+      - HISTORICO_DIR=/data/historicos
+    volumes:
+      - historicos:/data/historicos
+    depends_on:
+      - redis
+    restart: always
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis_server
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    restart: always
+
+volumes:
+  historicos:
+  redisdata:

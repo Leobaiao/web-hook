@@ -1,0 +1,10 @@
+flask==3.0.3
+redis==5.0.8
+requests
+httpx
+pillow
+tqdm
+python-dotenv
+pyodbc
+ollama
+google-genai>=1.31.0
